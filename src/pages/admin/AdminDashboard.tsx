@@ -73,7 +73,15 @@ const AdminDashboard = () => {
           <h1 className="text-3xl font-serif font-bold text-gray-900">
             Admin Dashboard
           </h1>
-          <div className="flex gap-3">
+          <div className="flex gap-3 flex-wrap">
+            {/* ✅ ADDED NEW ARRIVALS BUTTON */}
+            <Link
+              to="/admin/manage-new-arrivals"
+              className="px-4 py-2 bg-purple-600 text-white rounded-lg font-medium hover:bg-purple-700 transition flex items-center gap-2"
+            >
+              ✨ Manage New Arrivals
+            </Link>
+
             <Link
               to="/admin/orders"
               className="px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition flex items-center gap-2"

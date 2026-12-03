@@ -17,6 +17,8 @@ import Contact from "./pages/Contact";
 import Footer from "./components/Footer";
 import EditProduct from "./pages/admin/EditProduct";
 import Orders from "./pages/admin/Orders";
+import ManageNewArrivals from "./pages/admin/ManageNewArrivals";
+import Checkout from "./pages/Checkout";
 
 function App() {
   return (
@@ -24,6 +26,8 @@ function App() {
       <AuthProvider>
         <CartProvider>
           <Navbar />
+
+          {/* ✅ ALL ROUTES MUST BE INSIDE THIS <Routes> TAG */}
           <Routes>
             {/* Public Routes */}
             <Route path="/" element={<Home />} />
@@ -32,6 +36,7 @@ function App() {
             <Route path="/cart" element={<Cart />} />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/checkout" element={<Checkout />} />
 
             {/* Protected Admin Routes */}
             <Route
@@ -74,7 +79,17 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route
+              path="/admin/manage-new-arrivals"
+              element={
+                <ProtectedRoute>
+                  <ManageNewArrivals />
+                </ProtectedRoute>
+              }
+            />
           </Routes>
+          {/* ✅ THE </Routes> TAG CLOSES HERE. NO ROUTES BELOW THIS LINE! */}
+
           <Toaster position="top-right" />
           <Footer />
         </CartProvider>

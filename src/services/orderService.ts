@@ -12,14 +12,21 @@ import {
 import { db } from "../lib/firebase";
 import type { Order, OrderItem } from "../types";
 
-// ✅ Create a new order when customer clicks checkout
 export const createOrder = async (
   items: OrderItem[],
-  totalAmount: number, // ✅ Matched property name
+  totalAmount: number,
+  customerName: string,
+  customerPhone: string,
+  customerAddress: string,
+  paymentMethod: string,
 ): Promise<string> => {
   const docRef = await addDoc(collection(db, "orders"), {
     items,
-    totalAmount, // ✅ Matched property name
+    totalAmount,
+    customerName,
+    customerPhone,
+    customerAddress,
+    paymentMethod,
     status: "pending",
     createdAt: serverTimestamp(),
   });

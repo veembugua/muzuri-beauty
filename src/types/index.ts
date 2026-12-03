@@ -12,6 +12,7 @@ export interface Product {
   inStock: boolean;
   stockCount: number;
   featured: boolean;
+  isNewArrival?: boolean;
   createdAt: Date;
 }
 
@@ -36,6 +37,8 @@ export interface Order {
   customerName?: string;
   customerEmail?: string;
   customerPhone?: string;
+  customerAddress: string;
+  paymentMethod: string;
   items: OrderItem[]; // ✅ FIXED: Changed from CartItem[] to OrderItem[]
   totalAmount: number;
   status: "pending" | "confirmed" | "shipped" | "delivered" | "completed"; // ✅ FIXED: Added 'completed'

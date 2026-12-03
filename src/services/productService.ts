@@ -35,6 +35,7 @@ const parseProduct = (doc: QueryDocumentSnapshot): Product => {
     inStock: data.inStock ?? true,
     stockCount: data.stockCount ?? 0,
     featured: data.featured ?? false,
+    isNewArrival: data.isNewArrival ?? false, // ✅ ADDED THIS
     createdAt: data.createdAt?.toDate?.() || new Date(),
   } as Product;
 };
@@ -70,6 +71,16 @@ export const fetchFeaturedProducts = async (): Promise<Product[]> => {
   return products.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
 };
 
+// ✅ FETCH NEW ARRIVALS (Manual Control)
+export const fetchNewArrivals = async (): Promise<Product[]> => {
+  const snapshot = await getDocs(collection(db, "products"));
+  const products = snapshot.docs
+    .map(parseProduct)
+    .filter((p) => p.isNewArrival === true && p.inStock === true);
+
+  return products.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+};
+
 export const fetchProductById = async (
   productId: string,
 ): Promise<Product | null> => {
@@ -90,4 +101,13 @@ export const addProduct = async (
 
 export const deleteProduct = async (productId: string): Promise<void> => {
   await deleteDoc(doc(db, "products", productId));
+};
+
+// ✅ TOGGLE NEW ARRIVAL STATUS
+export const toggleNewArrival = async (
+  productId: string,
+  isNewArrival: boolean,
+): Promise<void> => {
+  const docRef = doc(db, "products", productId);
+  await updateDoc(docRef, { isNewArrival });
 };
