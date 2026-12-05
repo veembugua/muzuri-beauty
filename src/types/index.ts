@@ -1,4 +1,13 @@
-export type ProductCategory = "dresses" | "bags" | "accessories";
+export type ProductCategory =
+  | "dresses"
+  | "bags"
+  | "2-piece sets"
+  | "bikini sets"
+  | "tops"
+  | "rompers"
+  | "trousers"
+  | "jumpsuits"
+  | "shorts";
 
 export interface Product {
   id: string;
@@ -41,7 +50,7 @@ export interface Order {
   paymentMethod: string;
   items: OrderItem[]; // ✅ FIXED: Changed from CartItem[] to OrderItem[]
   totalAmount: number;
-  status: "pending" | "confirmed" | "shipped" | "delivered" | "completed"; // ✅ FIXED: Added 'completed'
+  status: "pending" | "paid" | "packed" | "dispatched";
   createdAt: Date;
   notes?: string;
 }

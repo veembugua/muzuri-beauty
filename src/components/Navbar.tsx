@@ -19,7 +19,7 @@ const Navbar = () => {
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-6">
             <Link
               to="/"
               className="text-gray-700 hover:text-rose-600 font-medium transition"
@@ -45,10 +45,16 @@ const Navbar = () => {
               Bags
             </Link>
             <Link
-              to="/shop?category=accessories"
+              to="/shop?category=tops"
               className="text-gray-700 hover:text-rose-600 font-medium transition"
             >
-              Accessories
+              Tops
+            </Link>
+            <Link
+              to="/shop?category=2-piece%20sets"
+              className="text-gray-700 hover:text-rose-600 font-medium transition"
+            >
+              2-Piece Sets
             </Link>
             <Link
               to="/contact"
@@ -162,11 +168,18 @@ const Navbar = () => {
                 Bags
               </Link>
               <Link
-                to="/shop?category=accessories"
+                to="/shop?category=tops"
                 onClick={() => setMobileOpen(false)}
                 className="text-gray-700 hover:text-rose-600 font-medium py-2"
               >
-                Accessories
+                Tops
+              </Link>
+              <Link
+                to="/shop?category=2-piece%20sets"
+                onClick={() => setMobileOpen(false)}
+                className="text-gray-700 hover:text-rose-600 font-medium py-2"
+              >
+                2-Piece Sets
               </Link>
               <Link
                 to="/contact"

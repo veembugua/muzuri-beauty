@@ -94,6 +94,12 @@ const AdminDashboard = () => {
             >
               + Add New Product
             </Link>
+            <Link
+              to="/admin/fulfillment"
+              className="px-4 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition flex items-center gap-2"
+            >
+              📦 Order Fulfillment
+            </Link>
             <button
               onClick={handleLogout}
               className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition"

@@ -9,6 +9,7 @@ import Home from "./pages/Home";
 import Shop from "./pages/Shop";
 import ProductDetail from "./pages/ProductDetail";
 import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
 import AdminLogin from "./pages/admin/AdminLogin";
 import SeedData from "./pages/admin/SeedData";
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -18,7 +19,11 @@ import Footer from "./components/Footer";
 import EditProduct from "./pages/admin/EditProduct";
 import Orders from "./pages/admin/Orders";
 import ManageNewArrivals from "./pages/admin/ManageNewArrivals";
-import Checkout from "./pages/Checkout";
+import Fulfillment from "./pages/admin/Fulfillment";
+
+// ✅ NEW: Business Owner Imports
+import BusinessOwnerLogin from "./pages/BusinessOwnerLogin";
+import BusinessOwnerDashboard from "./pages/BusinessOwnerDashboard";
 
 function App() {
   return (
@@ -27,16 +32,30 @@ function App() {
         <CartProvider>
           <Navbar />
 
-          {/* ✅ ALL ROUTES MUST BE INSIDE THIS <Routes> TAG */}
+          {/* ✅ EVERY SINGLE <Route> MUST BE INSIDE THIS <Routes> TAG */}
           <Routes>
             {/* Public Routes */}
             <Route path="/" element={<Home />} />
             <Route path="/shop" element={<Shop />} />
             <Route path="/product/:id" element={<ProductDetail />} />
             <Route path="/cart" element={<Cart />} />
+            <Route path="/checkout" element={<Checkout />} />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/checkout" element={<Checkout />} />
+
+            {/* ✅ Business Owner Routes */}
+            <Route
+              path="/business-owner/login"
+              element={<BusinessOwnerLogin />}
+            />
+            <Route
+              path="/business-owner/dashboard"
+              element={
+                <ProtectedRoute>
+                  <BusinessOwnerDashboard />
+                </ProtectedRoute>
+              }
+            />
 
             {/* Protected Admin Routes */}
             <Route
@@ -87,8 +106,16 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route
+              path="/admin/fulfillment"
+              element={
+                <ProtectedRoute>
+                  <Fulfillment />
+                </ProtectedRoute>
+              }
+            />
           </Routes>
-          {/* ✅ THE </Routes> TAG CLOSES HERE. NO ROUTES BELOW THIS LINE! */}
+          {/* ✅ NO <Route> TAGS ALLOWED BELOW THIS LINE */}
 
           <Toaster position="top-right" />
           <Footer />

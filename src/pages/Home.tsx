@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   fetchFeaturedProducts,
-  fetchNewArrivals, // ✅ Removed fetchAllProducts
+  fetchNewArrivals,
 } from "../services/productService";
 import type { Product } from "../types";
 import ProductCard from "../components/ProductCard";
@@ -10,7 +10,7 @@ import toast from "react-hot-toast";
 
 const Home = () => {
   const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
-  const [newArrivals, setNewArrivals] = useState<Product[]>([]); // ✅ Removed allProducts
+  const [newArrivals, setNewArrivals] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -18,10 +18,10 @@ const Home = () => {
       try {
         const [featured, newItems] = await Promise.all([
           fetchFeaturedProducts(),
-          fetchNewArrivals(), // ✅ Removed fetchAllProducts
+          fetchNewArrivals(),
         ]);
         setFeaturedProducts(featured);
-        setNewArrivals(newItems); // ✅ Removed setAllProducts
+        setNewArrivals(newItems);
       } catch (err) {
         toast.error("Failed to load products");
         console.error(err);
@@ -77,67 +77,172 @@ const Home = () => {
         </section>
       )}
 
-      {/* Category Showcase */}
+      {/* ✅ UPDATED: Category Showcase with All 9 Categories */}
       <section className="py-16 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-center mb-12">
             Shop by Category
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Dresses Category */}
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+            {/* Dresses */}
             <Link
               to="/shop?category=dresses"
-              className="group relative overflow-hidden rounded-xl aspect-[3/4] flex items-end p-8 hover:scale-[1.02] transition-transform duration-500 shadow-lg"
+              className="group relative overflow-hidden rounded-xl aspect-square flex items-end p-6 hover:scale-[1.02] transition-transform duration-500 shadow-lg"
             >
               <img
-                src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80"
-                alt="Elegant Dresses"
+                src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80"
+                alt="Dresses"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
               <div className="relative z-10 text-white">
-                <h3 className="text-3xl font-serif font-bold mb-2 drop-shadow-md">
+                <h3 className="text-2xl font-serif font-bold drop-shadow-md">
                   Dresses
                 </h3>
-                <p className="text-lg drop-shadow-sm">Elegant & Unique</p>
               </div>
             </Link>
 
-            {/* Bags Category */}
+            {/* Bags */}
             <Link
               to="/shop?category=bags"
-              className="group relative overflow-hidden rounded-xl aspect-[3/4] flex items-end p-8 hover:scale-[1.02] transition-transform duration-500 shadow-lg"
+              className="group relative overflow-hidden rounded-xl aspect-square flex items-end p-6 hover:scale-[1.02] transition-transform duration-500 shadow-lg"
             >
               <img
-                src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80"
-                alt="Luxury Bags"
+                src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80"
+                alt="Bags"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
               <div className="relative z-10 text-white">
-                <h3 className="text-3xl font-serif font-bold mb-2 drop-shadow-md">
+                <h3 className="text-2xl font-serif font-bold drop-shadow-md">
                   Bags
                 </h3>
-                <p className="text-lg drop-shadow-sm">Shoulder & Clutch</p>
               </div>
             </Link>
 
-            {/* Accessories Category */}
+            {/* 2-Piece Sets */}
             <Link
-              to="/shop?category=accessories"
-              className="group relative overflow-hidden rounded-xl aspect-[3/4] flex items-end p-8 hover:scale-[1.02] transition-transform duration-500 shadow-lg"
+              to="/shop?category=2-piece%20sets"
+              className="group relative overflow-hidden rounded-xl aspect-square flex items-end p-6 hover:scale-[1.02] transition-transform duration-500 shadow-lg"
             >
               <img
-                src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80"
-                alt="Stunning Accessories"
+                src="https://images.unsplash.com/photo-1551803091-e20673f15770?auto=format&fit=crop&w=600&q=80"
+                alt="2-Piece Sets"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
               <div className="relative z-10 text-white">
-                <h3 className="text-3xl font-serif font-bold mb-2 drop-shadow-md">
-                  Accessories
+                <h3 className="text-2xl font-serif font-bold drop-shadow-md">
+                  2-Piece Sets
                 </h3>
-                <p className="text-lg drop-shadow-sm">Complete Your Look</p>
+              </div>
+            </Link>
+
+            {/* Bikini Sets */}
+            <Link
+              to="/shop?category=bikini%20sets"
+              className="group relative overflow-hidden rounded-xl aspect-square flex items-end p-6 hover:scale-[1.02] transition-transform duration-500 shadow-lg"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1570976447640-ac859083963f?auto=format&fit=crop&w=600&q=80"
+                alt="Bikini Sets"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+              <div className="relative z-10 text-white">
+                <h3 className="text-2xl font-serif font-bold drop-shadow-md">
+                  Bikini Sets
+                </h3>
+              </div>
+            </Link>
+
+            {/* Tops */}
+            <Link
+              to="/shop?category=tops"
+              className="group relative overflow-hidden rounded-xl aspect-square flex items-end p-6 hover:scale-[1.02] transition-transform duration-500 shadow-lg"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1564257577-2d3ee8740ef6?auto=format&fit=crop&w=600&q=80"
+                alt="Tops"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+              <div className="relative z-10 text-white">
+                <h3 className="text-2xl font-serif font-bold drop-shadow-md">
+                  Tops
+                </h3>
+              </div>
+            </Link>
+
+            {/* Rompers */}
+            <Link
+              to="/shop?category=rompers"
+              className="group relative overflow-hidden rounded-xl aspect-square flex items-end p-6 hover:scale-[1.02] transition-transform duration-500 shadow-lg"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80"
+                alt="Rompers"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+              <div className="relative z-10 text-white">
+                <h3 className="text-2xl font-serif font-bold drop-shadow-md">
+                  Rompers
+                </h3>
+              </div>
+            </Link>
+
+            {/* Trousers */}
+            <Link
+              to="/shop?category=trousers"
+              className="group relative overflow-hidden rounded-xl aspect-square flex items-end p-6 hover:scale-[1.02] transition-transform duration-500 shadow-lg"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=80"
+                alt="Trousers"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+              <div className="relative z-10 text-white">
+                <h3 className="text-2xl font-serif font-bold drop-shadow-md">
+                  Trousers
+                </h3>
+              </div>
+            </Link>
+
+            {/* Jumpsuits */}
+            <Link
+              to="/shop?category=jumpsuits"
+              className="group relative overflow-hidden rounded-xl aspect-square flex items-end p-6 hover:scale-[1.02] transition-transform duration-500 shadow-lg"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80"
+                alt="Jumpsuits"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+              <div className="relative z-10 text-white">
+                <h3 className="text-2xl font-serif font-bold drop-shadow-md">
+                  Jumpsuits
+                </h3>
+              </div>
+            </Link>
+
+            {/* Shorts */}
+            <Link
+              to="/shop?category=shorts"
+              className="group relative overflow-hidden rounded-xl aspect-square flex items-end p-6 hover:scale-[1.02] transition-transform duration-500 shadow-lg"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=600&q=80"
+                alt="Shorts"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+              <div className="relative z-10 text-white">
+                <h3 className="text-2xl font-serif font-bold drop-shadow-md">
+                  Shorts
+                </h3>
               </div>
             </Link>
           </div>

@@ -1,6 +1,7 @@
 import {
   collection,
   addDoc,
+  updateDoc,
   getDocs,
   doc,
   serverTimestamp,
@@ -75,4 +76,13 @@ export const completeOrder = async (
 
   // Execute all updates at once
   await batch.commit();
+};
+
+// ✅ Add this at the bottom of orderService.ts
+export const updateOrderStatus = async (
+  orderId: string,
+  newStatus: "pending" | "paid" | "packed" | "dispatched",
+): Promise<void> => {
+  const orderRef = doc(db, "orders", orderId);
+  await updateDoc(orderRef, { status: newStatus });
 };

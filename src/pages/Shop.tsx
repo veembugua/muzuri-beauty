@@ -42,11 +42,18 @@ const Shop = () => {
     }
   };
 
+  // ✅ UPDATED: All 9 categories added
   const categories = [
     { id: "all", label: "All Products" },
     { id: "dresses", label: "Dresses" },
     { id: "bags", label: "Bags" },
-    { id: "accessories", label: "Accessories" },
+    { id: "2-piece sets", label: "2-Piece Sets" },
+    { id: "bikini sets", label: "Bikini Sets" },
+    { id: "tops", label: "Tops" },
+    { id: "rompers", label: "Rompers" },
+    { id: "trousers", label: "Trousers" },
+    { id: "jumpsuits", label: "Jumpsuits" },
+    { id: "shorts", label: "Shorts" },
   ];
 
   return (
