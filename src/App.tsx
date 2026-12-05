@@ -11,7 +11,6 @@ import ProductDetail from "./pages/ProductDetail";
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 import AdminLogin from "./pages/admin/AdminLogin";
-import SeedData from "./pages/admin/SeedData";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AddProduct from "./pages/admin/AddProduct";
 import Contact from "./pages/Contact";
@@ -71,14 +70,6 @@ function App() {
               element={
                 <ProtectedRoute>
                   <AddProduct />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/seed"
-              element={
-                <ProtectedRoute>
-                  <SeedData />
                 </ProtectedRoute>
               }
             />
