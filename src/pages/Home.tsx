@@ -14,6 +14,12 @@ const Home = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // 10-second timeout to prevent infinite loading if Firestore hangs
+    const timeoutId = setTimeout(() => {
+      setLoading(false);
+      toast.error("Connection timeout. Please check your internet or refresh.");
+    }, 10000);
+
     const loadProducts = async () => {
       try {
         const [featured, newItems] = await Promise.all([
@@ -26,11 +32,14 @@ const Home = () => {
         toast.error("Failed to load products");
         console.error(err);
       } finally {
+        clearTimeout(timeoutId);
         setLoading(false);
       }
     };
 
     loadProducts();
+
+    return () => clearTimeout(timeoutId);
   }, []);
 
   if (loading) {
@@ -77,7 +86,7 @@ const Home = () => {
         </section>
       )}
 
-      {/* ✅ UPDATED: Category Showcase with All 9 Categories */}
+      {/* Category Showcase with All 9 Categories */}
       <section className="py-16 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-center mb-12">
