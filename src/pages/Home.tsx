@@ -189,7 +189,7 @@ const Home = () => {
               className="group relative overflow-hidden rounded-xl aspect-square flex items-end p-6 hover:scale-[1.02] transition-transform duration-500 shadow-lg"
             >
               <img
-                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80"
+                src="https://i.postimg.cc/htzSDVZL/Gemini-Generated-Image-6352f5a7e1317453-(5).jpg"
                 alt="Rompers"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
