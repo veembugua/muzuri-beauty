@@ -54,6 +54,7 @@ const Shop = () => {
     { id: "trousers", label: "Trousers" },
     { id: "jumpsuits", label: "Jumpsuits" },
     { id: "shorts", label: "Shorts" },
+    { id: "jackets", label: "Jackets" },
   ];
 
   return (

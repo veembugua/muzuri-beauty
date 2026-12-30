@@ -99,7 +99,7 @@ const Home = () => {
               className="group relative overflow-hidden rounded-xl aspect-square flex items-end p-6 hover:scale-[1.02] transition-transform duration-500 shadow-lg"
             >
               <img
-                src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80"
+                src="https://i.postimg.cc/26MpmBzF/Whats-App-Image-2026-12-05-at-17-26-04.jpg"
                 alt="Dresses"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
@@ -117,7 +117,7 @@ const Home = () => {
               className="group relative overflow-hidden rounded-xl aspect-square flex items-end p-6 hover:scale-[1.02] transition-transform duration-500 shadow-lg"
             >
               <img
-                src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80"
+                src="https://i.postimg.cc/8PB47kXh/Whats-App-Image-2026-11-21-at-11-29-37.jpg"
                 alt="Bags"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
@@ -135,7 +135,7 @@ const Home = () => {
               className="group relative overflow-hidden rounded-xl aspect-square flex items-end p-6 hover:scale-[1.02] transition-transform duration-500 shadow-lg"
             >
               <img
-                src="https://images.unsplash.com/photo-1551803091-e20673f15770?auto=format&fit=crop&w=600&q=80"
+                src="https://i.postimg.cc/vTYFSHNK/Whats-App-Image-2026-11-21-at-15-03-04.jpg"
                 alt="2-Piece Sets"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
@@ -225,7 +225,7 @@ const Home = () => {
               className="group relative overflow-hidden rounded-xl aspect-square flex items-end p-6 hover:scale-[1.02] transition-transform duration-500 shadow-lg"
             >
               <img
-                src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80"
+                src="https://i.postimg.cc/g260bL1t/Whats-App-Image-2026-11-16-at-08-54-16.jpg"
                 alt="Jumpsuits"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
@@ -251,6 +251,24 @@ const Home = () => {
               <div className="relative z-10 text-white">
                 <h3 className="text-2xl font-serif font-bold drop-shadow-md">
                   Shorts
+                </h3>
+              </div>
+            </Link>
+
+            {/* Jackets */}
+            <Link
+              to="/shop?category=jackets"
+              className="group relative overflow-hidden rounded-xl aspect-square flex items-end p-6 hover:scale-[1.02] transition-transform duration-500 shadow-lg"
+            >
+              <img
+                src="https://i.postimg.cc/yNv8DLjZ/Gemini-Generated-Image-6352f5a7e1317453-(2).jpg"
+                alt="Jackets"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+              <div className="relative z-10 text-white">
+                <h3 className="text-2xl font-serif font-bold drop-shadow-md">
+                  Jackets
                 </h3>
               </div>
             </Link>

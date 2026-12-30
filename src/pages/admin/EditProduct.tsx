@@ -185,6 +185,7 @@ const EditProduct = () => {
                 <option value="trousers">Trousers</option>
                 <option value="jumpsuits">Jumpsuits</option>
                 <option value="shorts">Shorts</option>
+                <option value="jackets">Jackets</option>
               </select>
             </div>
 

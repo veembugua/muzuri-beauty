@@ -20,6 +20,8 @@ export const createOrder = async (
   customerPhone: string,
   customerAddress: string,
   paymentMethod: string,
+  deliveryLocation: string,
+  deliveryFee: number,
 ): Promise<string> => {
   const docRef = await addDoc(collection(db, "orders"), {
     items,
@@ -28,6 +30,8 @@ export const createOrder = async (
     customerPhone,
     customerAddress,
     paymentMethod,
+    deliveryLocation,
+    deliveryFee,
     status: "pending",
     createdAt: serverTimestamp(),
   });
